@@ -50,7 +50,7 @@ inputs:
     description: Command to install project dependencies. Command will be executed
       like `uv pip install {install-deps-command}`
     required: false
-    default: uv pip install -e .
+    default: uv pip install --only-binary cryptography -e .
   additional-arm-packages:
     description: 'ARMv7 ONLY: Optional extra apt packages (space-separated). The Espressif
       idf-python-wheels-armv7l-legacy image already includes build tools, libffi-dev,

@@ -5,6 +5,11 @@
 
 set -e
 
+# Use the environment prepared by setup_environment.sh. Syncing would re-resolve
+# the project without its install options and extra index, and could replace
+# packages, e.g. a cryptography wheel with a source build.
+export UV_NO_SYNC=1
+
 # Parse arguments
 TARGET_PLATFORM="${1}"
 OUTPUT_DIR="${2}"
