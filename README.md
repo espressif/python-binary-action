@@ -313,7 +313,7 @@ jobs:
 | `pyinstaller-version`     | PyInstaller version to install            | `6.22.3`                                    | `""` (use latest)                            |
 | `additional-args`         | Additional PyInstaller arguments          | `""`                                        | `"--hidden-import=module"`                   |
 | `pip-extra-index-url`     | Extra Python package index URL            | `https://dl.espressif.com/pypi`             | `""`                                         |
-| `install-deps-command`    | Command to install project dependencies   | `"uv pip install -e ."`                     | `"uv pip install -r requirements.txt"`       |
+| `install-deps-command`    | Command to install project dependencies. The default installs `cryptography` from wheels to avoid building it locally. | `"uv pip install --only-binary cryptography -e ."` | `"uv pip install -r requirements.txt"` |
 | `additional-arm-packages` | ARMv7 ONLY: Extra apt packages (the Espressif ARMv7 image already ships most build deps) | `""`          | `"openssl libssl-dev"`                       |
 | `test-command-args`       | Command arguments to test executables     | `"--help"`                                  | `"--version"`                                |
 

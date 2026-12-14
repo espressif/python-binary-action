@@ -7,7 +7,10 @@ set -e
 
 PYINSTALLER_VERSION="${1:-6.22.3}"
 EXTRA_INDEX_URL="${2:-}"
-INSTALL_DEPS_COMMAND="${3:-uv pip install -e .}"
+# A source build of cryptography links the runner's OpenSSL, which conflicts
+# with the libssl PyInstaller bundles from Python. Without a wheel for the
+# newest release (e.g. macOS x86_64), uv falls back to the newest one with a wheel.
+INSTALL_DEPS_COMMAND="${3:-uv pip install --only-binary cryptography -e .}"
 
 echo "Setting up Python environment..."
 echo "PyInstaller version: $PYINSTALLER_VERSION"
